@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Duration & Academic Performance</title>
+<meta name="description" content="A student research project investigating the relationship between sleep duration and academic performance.">
+
+<style>
+:root {
+  --bg: #0b1020;
+  --panel: #121a2d;
+  --panel2: #172239;
+  --text: #edf2ff;
+  --muted: #9caac2;
+  --accent: #80aaff;
+  --line: rgba(255,255,255,.10);
+}
+* { box-sizing: border-box; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+a { color: inherit; text-decoration: none; }
+nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 8%;
+  background: rgba(11,16,32,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 800; letter-spacing: -.5px; }
+.logo span { color: var(--accent); }
+.navlinks { display: flex; gap: 24px; font-size: 13px; color: var(--muted); }
+.navlinks a:hover { color: white; }
+.hero {
+  padding: 105px 8% 90px;
+  background: radial-gradient(ellipse at 80% 20%, #203c6c 0%, transparent 45%);
+}
+.eyebrow {
+  color: var(--accent); font-size: 12px;
+  font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08; letter-spacing: -3px;
+  max-width: 900px; margin: 22px 0;
+}
+.chinese { color: var(--muted); font-size: 19px; }
+.hero p { color: var(--muted); max-width: 650px; font-size: 17px; }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.btn {
+  display: inline-block; padding: 12px 20px;
+  border-radius: 9px; font-weight: 700; font-size: 14px;
+  background: var(--accent); color: #091326;
+}
+.btn.secondary { background: transparent; border: 1px solid var(--line); color: white; }
+section { padding: 75px 8%; max-width: 1440px; margin: auto; }
+.section-label {
+  color: var(--accent); font-size: 12px;
+  letter-spacing: 2px; font-weight: 800;
+}
+h2 { font-size: clamp(28px, 4vw, 42px); margin: 8px 0 20px; letter-spacing: -1px; }
+.intro { color: var(--muted); max-width: 760px; }
+.grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 18px; margin-top: 32px;
+}
+.card {
+  padding: 25px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 15px;
+}
+.card h3 { margin-top: 0; }
+.card p { color: var(--muted); font-size: 14px; }
+.number { font-size: 36px; font-weight: 800; color: var(--accent); }
+.question {
+  margin-top: 28px; padding: 28px;
+  border-left: 3px solid var(--accent);
+  background: var(--panel); border-radius: 0 12px 12px 0;
+  font-size: 20px; font-weight: 600;
+}
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 14px; margin-top: 30px;
+}
+.stat {
+  background: var(--panel2); border: 1px solid var(--line);
+  border-radius: 14px; padding: 22px;
+}
+.stat strong { display: block; font-size: 30px; color: var(--accent); }
+.stat span { color: var(--muted); font-size: 12px; }
+.chart {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 16px; padding: 25px; margin-top: 30px;
+}
+.chart svg { width: 100%; height: auto; display: block; }
+.note { color: var(--muted); font-size: 12px; }
+.result {
+  padding: 28px; margin-top: 25px;
+  background: linear-gradient(120deg, #172b4c, #121a2d);
+  border: 1px solid var(--line); border-radius: 15px;
+}
+.result p { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin-top: 22px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--accent); font-size: 13px; }
+td { font-size: 14px; }
+footer {
+  padding: 35px 8%; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px;
+}
+@media(max-width:800px) {
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .navlinks { display: none; }
+  h1 { letter-spacing: -1.5px; }
+  section { padding: 55px 6%; }
+  .hero { padding: 75px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">SLEEP<span> & </span>GPA</div>
+  <div class="navlinks">
+    <a href="#overview">Overview</a>
+    <a href="#data">Dataset</a>
+    <a href="#analysis">Analysis</a>
+    <a href="#conclusion">Conclusion</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">UNIVERSITY RESEARCH PROJECT · 2026</div>
+  <h1>Sleep Duration<br>& Academic Performance</h1>
+  <div class="chinese">睡眠時間與大學生學業表現之間的關係</div>
+  <p>
+    Investigating whether longer nightly sleep duration is associated
+    with better academic performance among university students,
+    using statistical analysis and data visualization.
+  </p>
+  <div class="buttons">
+    <a class="btn" href="#analysis">Explore the Findings ↓</a>
+    <a class="btn secondary" href="https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw?usp=sharing" target="_blank" rel="noopener">View Python Notebook ↗</a>
+  </div>
+</header>
+
+<section id="overview">
+  <div class="section-label">01 / RESEARCH OVERVIEW</div>
+  <h2>Understanding the relationship</h2>
+  <p class="intro">
+    Sleep is an important part of student life. University students
+    often balance academic responsibilities, personal activities,
+    and irregular schedules. This project investigates whether
+    differences in sleep duration are associated with differences
+    in academic performance.
+  </p>
+
+  <div class="question">
+    Research Question: Does sleeping longer relate to better academic performance?
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Research Objective</h3>
+      <p>Examine the relationship between average sleep duration and term GPA.</p>
+    </div>
+    <div class="card">
+      <h3>Method</h3>
+      <p>Use Python, descriptive analysis, Pearson correlation, and linear regression.</p>
+    </div>
+    <div class="card">
+      <h3>Expected Contribution</h3>
+      <p>Provide statistical evidence that can help students understand the relationship between sleep habits and academic outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="section-label">02 / DATASET & METHODOLOGY</div>
+  <h2>About the data</h2>
+  <p class="intro">
+    The analysis uses the CMU Sleep dataset from the Carnegie Mellon
+    University Statistics Data Repository.
+  </p>
+
+  <div class="stats">
+    <div class="stat"><strong>634</strong><span>STUDENT RECORDS</span></div>
+    <div class="stat"><strong>15</strong><span>ORIGINAL VARIABLES</span></div>
+    <div class="stat"><strong>2</strong><span>PRIMARY VARIABLES</span></div>
+    <div class="stat"><strong>Python</strong><span>ANALYSIS TOOL</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Independent Variable (X)</h3>
+      <p><b>Sleep Duration</b><br>Average sleep duration, converted from minutes into hours using TotalSleepTime.</p>
+    </div>
+    <div class="card">
+      <h3>Dependent Variable (Y)</h3>
+      <p><b>Academic Performance</b><br>Term GPA, represented by the term_gpa variable.</p>
+    </div>
+    <div class="card">
+      <h3>Statistical Methods</h3>
+      <p>Pearson correlation measures the relationship. Linear regression estimates the direction and size of the association.</p>
+    </div>
+  </div>
+
+  <p class="note">
+    Source: Carnegie Mellon University Statistics Data Repository.
+    <a href="https://cmustatistics.github.io/data-repository/psychology/cmu-sleep.html" target="_blank" rel="noopener">View original dataset ↗</a>
+  </p>
+</section>
+
+<section id="analysis">
+  <div class="section-label">03 / RESULTS & ANALYSIS</div>
+  <h2>What did we discover?</h2>
+  <p class="intro">
+    The scatter plot and regression analysis indicate a positive
+    association between average sleep duration and term GPA.
+  </p>
+
+  <div class="chart">
+    <h3>Linear Regression Trend</h3>
+    <svg viewBox="0 0 700 310" role="img" aria-label="Simplified upward-sloping regression trend showing a positive association between sleep duration and term GPA">
+      <g stroke="#34435c" stroke-width="1">
+        <path d="M75 35 V250 H665" fill="none"/>
+        <path d="M75 80 H665 M75 135 H665 M75 190 H665" stroke-dasharray="4 5"/>
+      </g>
+      <path d="M95 215 L640 85" stroke="#80aaff" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#9caac2" font-size="12">
+        <text x="365" y="294" text-anchor="middle">Average Sleep Duration (Hours)</text>
+        <text x="20" y="150" transform="rotate(-90 20 150)" text-anchor="middle">Term GPA</text>
+        <text x="70" y="267">Lower</text>
+        <text x="630" y="267">Higher</text>
+      </g>
+      <text x="365" y="55" fill="#80aaff" font-size="14" text-anchor="middle">Positive regression slope: +0.1191</text>
+    </svg>
+    <p class="note">
+      Simplified representation of the fitted regression trend, not the individual student observations. See the linked Colab notebook for the actual scatter plot.
+    </p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong>0.2017</strong><span>PEARSON CORRELATION (r)</span></div>
+    <div class="stat"><strong>&lt; 0.001</strong><span>P-VALUE</span></div>
+    <div class="stat"><strong>4.07%</strong><span>R-SQUARED</span></div>
+    <div class="stat"><strong>+0.1191</strong><span>REGRESSION SLOPE</span></div>
+  </div>
+
+  <div class="result">
+    <h3>Statistical Interpretation</h3>
+    <p>
+      The Pearson correlation coefficient of 0.2017 indicates a
+      weak positive relationship between sleep duration and term GPA.
+      The p-value is below 0.001, indicating statistical significance.
+    </p>
+    <p>
+      The R-squared value of 0.0407 indicates that sleep duration
+      explains approximately 4.07% of the variation in term GPA
+      in the simple linear regression model.
+    </p>
+    <p>
+      The regression slope of 0.1191 indicates an estimated
+      0.1191-point increase in term GPA for each additional hour
+      of average sleep duration.
+    </p>
+  </div>
+
+  <h3>Summary of statistical results</h3>
+  <table>
+    <tr><th>Measure</th><th>Result</th><th>Interpretation</th></tr>
+    <tr><td>Pearson r</td><td>0.2017</td><td>Weak positive association</td></tr>
+    <tr><td>P-value</td><td>3.04 × 10⁻⁷</td><td>Statistically significant</td></tr>
+    <tr><td>R-squared</td><td>0.0407</td><td>4.07% of GPA variation explained</td></tr>
+    <tr><td>Slope</td><td>0.1191</td><td>Positive estimated association</td></tr>
+  </table>
+</section>
+
+<section id="conclusion">
+  <div class="section-label">04 / CONCLUSION</div>
+  <h2>Final interpretation</h2>
+  <div class="result">
+    <h3>Does sleeping longer relate to better academic performance?</h3>
+    <p>
+      The findings suggest that students who sleep longer tend
+      to have slightly higher term GPAs. However, the relationship
+      is relatively weak, despite being statistically significant.
+    </p>
+    <p>
+      Sleep duration alone is not a strong predictor of academic
+      performance. Other factors, including study habits, stress,
+      attendance, and learning environments, may also influence GPA.
+    </p>
+  </div>
+
+  <h3>Limitations</h3>
+  <p class="intro">
+    This analysis identifies an association rather than a causal
+    relationship. The simple regression model does not account for
+    other possible influences on academic performance. Therefore,
+    the results should not be interpreted as proof that increasing
+    sleep duration directly causes GPA to increase.
+  </p>
+
+  <div class="buttons">
+    <a class="btn" href="https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw?usp=sharing" target="_blank" rel="noopener">Explore Full Python Analysis ↗</a>
+  </div>
+</section>
+
+<footer>
+  <b>Sleep Duration & Academic Performance</b>
+  <p>University Research Project · 2026</p>
+  <p>Dataset: Carnegie Mellon University Statistics Data Repository</p>
+  <p>Statistical analysis performed using Python.</p>
+</footer>
+
+</body>
+</html>
