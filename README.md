@@ -50,7 +50,7 @@ The analysis revealed a statistically significant but weak positive relationship
 
 ### Figure 1: Sleep Duration vs. Term GPA
 
-![Scatter plot showing sleep duration against term GPA](images/figure1_scatterplot.png)
+![Scatter plot showing sleep duration against term GPA](./figure1_scatterplot.png)
 
 **Interpretation:**
 
@@ -58,7 +58,7 @@ The scatter plot shows a slight upward trend between sleep duration and term GPA
 
 ### Figure 2: Distribution of Sleep Duration
 
-![Histogram showing the distribution of sleep duration](images/figure2_histogram.png)
+![Histogram showing the distribution of sleep duration](./figure2_histogram.png)
 
 **Interpretation:**
 
