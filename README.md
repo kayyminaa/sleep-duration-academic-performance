@@ -4,9 +4,21 @@
 
 ---
 
-## 1. About Me
+# 鄒文雄的個人網頁
 
-I am a university student interested in technology, data analysis, and understanding how data can be used to investigate real-world questions.
+## 1. 基本資料
+| 項目 | 內容 |
+| :--- | :--- |
+| 姓名 / Name | 李秋伶 |
+| 系級 / Department & Year | 生命科學暨生物科技學系一大一 |
+| 學校 / University | 臺灣海洋大學 |
+| 家鄉 / Hometown | 雅加達，印尼 |
+| Email | kayminamegan@gmail.com |
+| GitHub | [https://github.com/kayyminaa](https://github.com/kayyminaa) |
+
+
+## 2. 關於我 About Me
+Hello everyone, I am Li Chiu-ling, a first-year student in the Department of Life Sciences and Biotechnology at the National Taiwan Ocean University. I have a keen interest in the intersection of science and technology. I have always been fascinated by how computers and artificial intelligence can help us understand life and address real-world challenges. It is this curiosity that led me to choose Life Sciences and Biotechnology as my major. During my university studies, I aim to broaden my professional expertise, enhance my skills in programming and data analysis, and strengthen my critical thinking and problem-solving abilities. I look forward to acquiring new knowledge, challenging myself, and exploring future possibilities for integrating science with technology.
 
 For this project, I wanted to explore the relationship between sleep habits and academic performance using Python and statistical analysis.
 
