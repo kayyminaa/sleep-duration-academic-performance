@@ -57,13 +57,8 @@ This suggests that students who sleep longer tend to have slightly higher GPAs i
 - `index.html` — Main research website.
 - `cmu-sleep.csv` — Dataset used for the analysis.
 
-## 7. Research Website
 
-Visit the published research website:
-
-[View the Live Research Website](https://kayymiaa.github.io/sleep-duration-academic-performance/)
-
-## 8. Conclusion
+## 7. Conclusion
 
 The analysis found a weak but statistically significant positive association between sleep duration and academic performance among university students.
 
