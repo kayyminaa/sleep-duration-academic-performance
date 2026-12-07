@@ -1,5 +1,10 @@
 # sleep-duration-academic-performance
 An investigation into the relationship between sleep duration and academic performance among university students.
+## 🌐 Live Research Website
+
+**Explore the full research project, including the dataset analysis, statistical findings, and visualizations.**
+
+👉 [Visit the Live Website](https://kayymiaa.github.io/sleep-duration-academic-performance/)
 # Sleep Duration and Academic Performance
 
 ### An Investigation into the Relationship Between Sleep Duration and Academic Performance Among University Students
