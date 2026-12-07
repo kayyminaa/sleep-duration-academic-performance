@@ -1,65 +1,201 @@
-# sleep-duration-academic-performance
-An investigation into the relationship between sleep duration and academic performance among university students.
-## 🌐 Live Research Website
-
-**Explore the full research project, including the dataset analysis, statistical findings, and visualizations.**
-
-👉 [Visit the Live Website](https://kayyminaa.github.io/sleep-duration-academic-performance/)
 # Sleep Duration and Academic Performance
 
-### An Investigation into the Relationship Between Sleep Duration and Academic Performance Among University Students
+**Research Project: Investigating the Relationship Between Sleep Duration and University Students' Academic Performance**
 
-## 1. Project Overview
+---
 
-This research investigates the relationship between sleep duration and academic performance among university students. The aim is to determine whether students who sleep longer tend to achieve higher academic performance.
+## 1. About Me
 
-## 2. Research Question
+I am a university student interested in technology, data analysis, and understanding how data can be used to investigate real-world questions.
 
-Does sleeping longer relate to better academic performance among university students?
+For this project, I wanted to explore the relationship between sleep habits and academic performance using Python and statistical analysis.
 
-## 3. Dataset
+## 2. My Question
 
-The analysis uses a dataset containing **634 observations**.
+**Research Question: Does sleeping longer relate to better academic performance among university students?**
 
-The primary variables examined are:
+Sleep plays an important role in students' daily lives. University students often have to balance studying, assignments, examinations, and personal responsibilities, which can affect their sleeping habits.
 
-- `TotalSleepTime`: Total sleep duration, measured in minutes and converted into hours.
-- `term_gpa`: Students' term Grade Point Average (GPA).
+The purpose of this project is to investigate whether students who sleep longer tend to achieve higher academic performance, measured using their term GPA.
 
-## 4. Methodology
+## 3. My Dataset
 
-The following statistical methods were used:
+This project uses the **CMU Sleep dataset**, which contains **634 observations**.
 
-- Data cleaning and preparation
-- Descriptive statistical analysis
-- Pearson correlation analysis
-- Simple linear regression
-- Data visualization using scatterplots and a regression line
+The analysis focuses on two main variables:
 
-## 5. Key Findings
+| Variable | Description |
+|---|---|
+| `TotalSleepTime` | Total sleep duration, originally measured in minutes and converted into hours |
+| `term_gpa` | Students' academic performance measured through term GPA |
+
+The dataset was prepared and analyzed using Python. I selected these two variables because they directly relate to my research question.
+
+**Dataset file:** `data/cmu-sleep.csv`
+
+## 4. Python Tools
+
+The following Python tools and libraries were used:
+
+- **Python:** Main programming language used for the project.
+- **Pandas:** Used to load, organize, and manipulate the dataset.
+- **NumPy:** Used for numerical calculations.
+- **Matplotlib:** Used to create graphs and visualizations.
+- **SciPy:** Used to perform Pearson correlation analysis.
+- **Scikit-learn:** Used for linear regression analysis.
+
+## 5. Results
+
+The analysis revealed a statistically significant but weak positive relationship between sleep duration and academic performance.
+
+### Figure 1: Sleep Duration vs. Term GPA
+
+![Scatter plot showing sleep duration against term GPA](images/figure1_scatterplot.png)
+
+**Interpretation:**
+
+The scatter plot shows a slight upward trend between sleep duration and term GPA. This suggests that students who sleep longer tend to have slightly higher GPAs. However, the relationship is weak, meaning sleep duration alone is not a strong predictor of academic performance.
+
+### Figure 2: Distribution of Sleep Duration
+
+![Histogram showing the distribution of sleep duration](images/figure2_histogram.png)
+
+**Interpretation:**
+
+The histogram illustrates how sleep duration is distributed across the observations. The average sleep duration in the dataset is approximately 6.62 hours.
+
+### Statistical Results
 
 | Statistical Measure | Result |
 |---|---:|
 | Number of observations | 634 |
-| Pearson correlation (r) | 0.2017 |
+| Average sleep duration | 6.62 hours |
+| Average term GPA | 3.45 |
+| Pearson correlation | 0.2017 |
 | P-value | < 0.001 |
-| R-squared (R²) | 4.07% |
+| R-squared | 0.0407 (4.07%) |
 | Regression slope | +0.1191 |
 
-The results indicate a statistically significant but weak positive relationship between sleep duration and academic performance.
+**What do these results mean?**
 
-This suggests that students who sleep longer tend to have slightly higher GPAs in this dataset. However, sleep duration alone explains only a small proportion of the variation in GPA.
+- The Pearson correlation of 0.2017 indicates a weak positive relationship.
+- The p-value below 0.001 indicates that the observed correlation is statistically significant.
+- The R-squared value of 4.07% means that the linear regression model explains only a small proportion of the variation in term GPA.
+- The positive regression slope suggests that an additional hour of sleep is associated with an estimated 0.1191-point increase in term GPA.
 
-**Important:** Correlation does not establish causation.
+Overall, the findings suggest a positive association between sleep duration and academic performance, but the relationship is relatively weak.
 
-## 6. Project Files
+## 6. Code I Can Explain
 
-- `index.html` — Main research website.
-- `cmu-sleep.csv` — Dataset used for the analysis.
+Here are three important pieces of Python code used in this project.
 
+### Code 1: Loading and Preparing the Dataset
 
-## 7. Conclusion
+```python
+import pandas as pd
 
-The analysis found a weak but statistically significant positive association between sleep duration and academic performance among university students.
+df = pd.read_csv("cmu-sleep.csv")
 
-Although sleep may be one factor associated with academic achievement, other variables are likely to contribute to students' academic performance.
+df["SleepHours"] = df["TotalSleepTime"] / 60
+
+df = df[["SleepHours", "term_gpa"]].dropna()
+```
+
+**Explanation:**
+
+First, I imported Pandas to work with the dataset. I then loaded the CSV file and converted total sleep time from minutes into hours by dividing it by 60. Finally, I selected the two variables needed for my research and removed rows with missing values.
+
+### Code 2: Calculating Pearson Correlation
+
+```python
+from scipy.stats import pearsonr
+
+correlation, p_value = pearsonr(
+    df["SleepHours"],
+    df["term_gpa"]
+)
+
+print("Correlation:", correlation)
+print("P-value:", p_value)
+```
+
+**Explanation:**
+
+I used Pearson correlation to measure the strength and direction of the relationship between sleep duration and term GPA. The correlation value indicates whether the relationship is positive or negative, while the p-value helps determine whether the result is statistically significant.
+
+### Code 3: Linear Regression
+
+```python
+from sklearn.linear_model import LinearRegression
+
+X = df[["SleepHours"]]
+y = df["term_gpa"]
+
+model = LinearRegression()
+model.fit(X, y)
+
+print("Slope:", model.coef_[0])
+print("R-squared:", model.score(X, y))
+```
+
+**Explanation:**
+
+I used linear regression to examine how sleep duration relates to term GPA. The model calculates a regression slope and an R-squared value. These results help explain the direction of the relationship and how much variation in GPA is explained by the model.
+
+*Note: These are representative code examples. Make sure they match the final code in your Colab notebook before submission.*
+
+## 7. How I Used GenAI
+
+I used ChatGPT as an AI learning assistant throughout this project.
+
+One important interaction was asking ChatGPT to help me understand and interpret the Pearson correlation, p-value, and R-squared results.
+
+This helped me understand that statistical significance does not necessarily mean a relationship is strong. Although the correlation was statistically significant, the value of 0.2017 showed that the relationship between sleep duration and academic performance was weak.
+
+I also learned that correlation does not prove causation. Therefore, I cannot conclude that sleeping longer directly causes students to achieve higher GPAs.
+
+GenAI helped me understand the analysis, but I still needed to review the results and make sure my interpretations were appropriate.
+
+## 8. What I Learned
+
+Through this project, I learned how to use Python to analyze a real dataset and investigate a research question.
+
+Some of the most important things I learned were:
+
+1. How to load and manipulate datasets using Pandas.
+2. How to clean data and select relevant variables.
+3. How to create visualizations to understand patterns in data.
+4. How to calculate and interpret Pearson correlation.
+5. How to perform linear regression using Scikit-learn.
+6. How to interpret statistical significance and R-squared.
+7. Why correlation does not necessarily imply causation.
+
+The biggest lesson was that data analysis is not just about calculating numbers. It is also about understanding what the results actually mean and recognizing the limitations of the analysis.
+
+## 9. Notebook
+
+The complete Python analysis can be accessed through the Google Colab notebook below.
+
+**[Open My Google Colab Notebook](https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw#scrollTo=O7P_BlCQMHrW)**
+
+The notebook contains the data preparation, statistical calculations, regression analysis, and visualizations used in this research.
+
+## 10. Project Demo Video
+
+**Project demonstration video:** 
+
+[Add your project_demo.mp4 file or link here.]
+
+The demonstration video should briefly introduce the research question, explain the dataset, show the Python analysis and visualizations, and summarize the findings.
+
+---
+
+## Final Conclusion
+
+Based on the analysis of 634 observations, there is a statistically significant but weak positive relationship between sleep duration and academic performance.
+
+Although longer sleep duration is associated with slightly higher term GPA, the low R-squared value indicates that sleep duration alone explains very little of the variation in academic performance.
+
+Other factors, such as study habits, stress, health, and time management, may also influence students' academic results.
+
+This project demonstrates how Python and statistical analysis can be used to investigate real-world questions while recognizing the limitations of the data and methods used.
