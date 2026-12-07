@@ -4,7 +4,6 @@
 
 ---
 
-# 鄒文雄的個人網頁
 
 ## 1. 基本資料
 | 項目 | 內容 |
@@ -13,6 +12,7 @@
 | 系級 / Department & Year | 生命科學暨生物科技學系一大一 |
 | 學校 / University | 臺灣海洋大學 |
 | 家鄉 / Hometown | 雅加達，印尼 |
+| 日期 / Date | 115年 12月 7日 |
 | Email | kayminamegan@gmail.com |
 | GitHub | [https://github.com/kayyminaa](https://github.com/kayyminaa) |
 
