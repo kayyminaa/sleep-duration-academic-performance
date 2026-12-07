@@ -5,11 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1b">
-
 <title>Sleep & GPA | Research Project</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
 <style>
 :root {
@@ -22,14 +23,8 @@
   --cyan:#69d8e8;
 }
 
-* {
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:90px; }
 
 body {
   margin:0;
@@ -51,17 +46,12 @@ body:before {
     linear-gradient(180deg,#080d1b,#0b1222 65%,#080d1b);
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
+a { color:inherit; text-decoration:none; }
 
 .wrap {
   width:min(1160px,calc(100% - 44px));
   margin:auto;
 }
-
-/* NAVIGATION */
 
 nav {
   height:76px;
@@ -81,14 +71,12 @@ nav {
 }
 
 .brand {
-  font-family:'Space Grotesk',sans-serif;
+  font-family:'Space Grotesk';
   font-weight:700;
   font-size:19px;
 }
 
-.brand span {
-  color:var(--blue);
-}
+.brand span { color:var(--blue); }
 
 .nav-links {
   display:flex;
@@ -98,11 +86,7 @@ nav {
   font-weight:600;
 }
 
-.nav-links a:hover {
-  color:white;
-}
-
-/* HERO */
+.nav-links a:hover { color:white; }
 
 .hero {
   padding:105px 0 95px;
@@ -175,8 +159,6 @@ nav {
   filter:brightness(1.08);
 }
 
-/* HERO ORB */
-
 .hero-orb {
   height:310px;
   position:relative;
@@ -226,8 +208,6 @@ nav {
   font:600 22px 'Space Grotesk';
 }
 
-/* SECTIONS */
-
 section {
   padding:72px 0;
   border-top:1px solid var(--line);
@@ -252,8 +232,6 @@ section {
   max-width:470px;
   margin:0;
 }
-
-/* CARDS AND STATS */
 
 .stats {
   display:grid;
@@ -319,23 +297,12 @@ section {
   margin-bottom:14px;
 }
 
-.callout {
-  border-left:3px solid var(--blue);
-  padding:22px 25px;
-  background:rgba(131,170,255,.07);
-  border-radius:0 14px 14px 0;
-  margin-top:22px;
-  font-size:16px;
-}
-
-/* RESEARCH FIGURES */
-
 .chart-card {
   background:linear-gradient(145deg,rgba(20,31,52,.98),rgba(14,22,39,.98));
   border:1px solid var(--line);
   border-radius:22px;
   padding:25px;
-  margin-bottom:22px;
+  margin-bottom:18px;
 }
 
 .chart-top {
@@ -343,7 +310,7 @@ section {
   justify-content:space-between;
   gap:15px;
   align-items:start;
-  margin-bottom:20px;
+  margin-bottom:18px;
 }
 
 .chart-top h3 {
@@ -357,30 +324,18 @@ section {
   margin:5px 0 0;
 }
 
-.figure-image {
-  width:100%;
-  height:auto;
-  display:block;
-  object-fit:contain;
-  border-radius:12px;
-  background:#fff;
+.chart-wrap {
+  height:390px;
+  position:relative;
 }
 
-.figure-link {
-  display:block;
-  overflow:hidden;
-  border-radius:12px;
-  cursor:zoom-in;
-  border:1px solid var(--line);
-}
+.chart-wrap.small { height:270px; }
 
 .chart-note {
   font-size:12px;
   color:var(--muted);
   margin:14px 0 0;
 }
-
-/* FINDINGS */
 
 .analysis-grid {
   display:grid;
@@ -400,17 +355,21 @@ section {
   margin:0 0 12px;
 }
 
-.finding p {
-  color:var(--muted);
-  margin:0;
-}
+.finding p { color:var(--muted); margin:0; }
 
 .big-number {
   font:700 36px 'Space Grotesk';
   color:var(--blue);
 }
 
-/* CONCLUSION */
+.callout {
+  border-left:3px solid var(--blue);
+  padding:22px 25px;
+  background:rgba(131,170,255,.07);
+  border-radius:0 14px 14px 0;
+  margin-top:22px;
+  font-size:16px;
+}
 
 .conclusion {
   background:linear-gradient(120deg,rgba(35,57,96,.75),rgba(20,30,52,.85));
@@ -424,11 +383,7 @@ section {
   margin:0 0 12px;
 }
 
-.conclusion p {
-  color:#b4c1d8;
-}
-
-/* REFERENCES */
+.conclusion p { color:#b4c1d8; }
 
 .refs {
   display:grid;
@@ -451,16 +406,6 @@ section {
   margin-bottom:5px;
 }
 
-.ref a {
-  color:var(--blue);
-}
-
-.ref a:hover {
-  text-decoration:underline;
-}
-
-/* FOOTER */
-
 footer {
   padding:32px 0 45px;
   border-top:1px solid var(--line);
@@ -475,8 +420,6 @@ footer {
   flex-wrap:wrap;
 }
 
-/* ANIMATIONS */
-
 .reveal {
   opacity:0;
   transform:translateY(18px);
@@ -488,96 +431,32 @@ footer {
   transform:translateY(0);
 }
 
-/* RESPONSIVE */
-
 @media(max-width:800px) {
-  .hero-grid {
-    grid-template-columns:1fr;
-  }
-
-  .hero-orb {
-    height:240px;
-  }
-
-  .orb {
-    width:170px;
-    height:170px;
-  }
-
-  .stats {
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .cards {
-    grid-template-columns:1fr;
-  }
-
-  .analysis-grid {
-    grid-template-columns:1fr;
-  }
-
-  .nav-links {
-    gap:13px;
-    font-size:11px;
-  }
-
-  .hero {
-    padding:75px 0;
-  }
-
-  .hero h1 {
-    letter-spacing:-2.5px;
-  }
-
-  .refs {
-    grid-template-columns:1fr;
-  }
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-orb { height:240px; }
+  .orb { width:170px; height:170px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .cards { grid-template-columns:1fr; }
+  .analysis-grid { grid-template-columns:1fr; }
+  .nav-links { gap:13px; font-size:11px; }
+  .hero { padding:75px 0; }
+  .hero h1 { letter-spacing:-2.5px; }
+  .refs { grid-template-columns:1fr; }
 }
 
 @media(max-width:520px) {
-  .wrap {
-    width:calc(100% - 30px);
-  }
-
-  nav {
-    height:65px;
-  }
-
-  .nav-links {
-    gap:10px;
-  }
-
-  .nav-links a {
-    font-size:10px;
-  }
-
-  .brand {
-    font-size:15px;
-  }
-
-  .stats {
-    gap:9px;
-  }
-
-  .stat {
-    padding:16px;
-  }
-
-  .stat strong {
-    font-size:26px;
-  }
-
-  .chart-card {
-    padding:16px;
-  }
-
-  .section-head {
-    display:block;
-  }
-
-  .section-head p {
-    margin-top:12px;
-  }
+  .wrap { width:calc(100% - 30px); }
+  nav { height:65px; }
+  .nav-links { gap:10px; }
+  .nav-links a { font-size:10px; }
+  .brand { font-size:15px; }
+  .stats { gap:9px; }
+  .stat { padding:16px; }
+  .stat strong { font-size:26px; }
+  .chart-card { padding:16px; }
+  .chart-wrap { height:310px; }
+  .section-head { display:block; }
+  .section-head p { margin-top:12px; }
 }
 </style>
 </head>
@@ -587,7 +466,6 @@ footer {
 <nav>
 <div class="wrap nav-inner">
 <a class="brand" href="#top">SLEEP <span>&</span> GPA</a>
-
 <div class="nav-links">
 <a href="#overview">Overview</a>
 <a href="#dataset">Dataset</a>
@@ -599,64 +477,33 @@ footer {
 
 <header class="hero" id="top">
 <div class="wrap hero-grid">
-
 <div>
 <div class="eyebrow">University research project · 2026</div>
-
-<h1>
-<span class="gradient">Sleep Duration</span><br>
-& Academic Performance
-</h1>
-
-<p>
-Does getting more sleep relate to better grades?
-Explore a data-driven investigation of sleep duration
-and term GPA among university students.
-</p>
-
+<h1><span class="gradient">Sleep Duration</span><br>& Academic Performance</h1>
+<p>Does getting more sleep relate to better grades? Explore a data-driven investigation of sleep duration and term GPA among university students.</p>
 <div class="hero-actions">
-<a class="btn btn-primary" href="#analysis">
-Explore the findings ↓
-</a>
-
-<a class="btn btn-secondary"
-href="https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw?usp=sharing"
-target="_blank" rel="noopener">
-View Python notebook ↗
-</a>
+<a class="btn btn-primary" href="#analysis">Explore the findings ↓</a>
+<a class="btn btn-secondary" href="https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw?usp=sharing" target="_blank" rel="noopener">View Python notebook ↗</a>
 </div>
 </div>
 
 <div class="hero-orb">
 <div class="orb"></div>
-<div class="orb-label">
-DATASET SIZE
-<strong>634 observations</strong>
+<div class="orb-label">DATASET SIZE<strong>634 observations</strong></div>
 </div>
-</div>
-
 </div>
 </header>
 
 <main>
 
-<!-- 01 OVERVIEW -->
-
 <section id="overview">
 <div class="wrap">
-
 <div class="section-head">
 <div>
 <div class="eyebrow">01 / Research overview</div>
 <h2>Understanding the relationship</h2>
 </div>
-
-<p>
-Sleep is an important part of student life.
-This project examines whether differences in nightly
-sleep duration are associated with differences in
-academic performance.
-</p>
+<p>Sleep is an important part of student life. This project examines whether differences in nightly sleep duration are associated with differences in academic performance.</p>
 </div>
 
 <div class="callout">
@@ -665,122 +512,66 @@ Does sleeping longer relate to better academic performance?
 </div>
 
 <div class="cards">
-
 <div class="card reveal">
 <span class="tag">Objective</span>
 <h3>What we're investigating</h3>
-<p>
-Examine the relationship between average sleep duration
-and term GPA.
-</p>
+<p>Examine the relationship between average sleep duration and term GPA.</p>
 </div>
 
 <div class="card reveal">
 <span class="tag">Method</span>
 <h3>How we analyse it</h3>
-<p>
-Use Python, descriptive statistics, Pearson correlation,
-and simple linear regression.
-</p>
+<p>Use Python, descriptive statistics, Pearson correlation, and simple linear regression.</p>
 </div>
 
 <div class="card reveal">
 <span class="tag">Why it matters</span>
 <h3>Student wellbeing</h3>
-<p>
-Explore whether sleep habits may be associated
-with academic outcomes.
-</p>
+<p>Explore whether sleep habits may be associated with academic outcomes.</p>
 </div>
-
 </div>
 </div>
 </section>
 
-<!-- 02 DATASET -->
-
 <section id="dataset">
 <div class="wrap">
-
 <div class="section-head">
 <div>
 <div class="eyebrow">02 / Dataset & methodology</div>
 <h2>Inside the data</h2>
 </div>
-
-<p>
-The analysis uses the CMU Sleep dataset from the
-Carnegie Mellon University Statistics Data Repository.
-</p>
+<p>The analysis uses the CMU Sleep dataset from the Carnegie Mellon University Statistics Data Repository.</p>
 </div>
 
 <div class="stats">
-
-<div class="stat reveal">
-<strong>634</strong>
-<span>Observations</span>
-</div>
-
-<div class="stat reveal">
-<strong>15</strong>
-<span>Original variables</span>
-</div>
-
-<div class="stat reveal">
-<strong>2</strong>
-<span>Primary variables</span>
-</div>
-
-<div class="stat reveal">
-<strong>Python</strong>
-<span>Analysis tool</span>
-</div>
-
+<div class="stat reveal"><strong>634</strong><span>Observations</span></div>
+<div class="stat reveal"><strong>15</strong><span>Original variables</span></div>
+<div class="stat reveal"><strong>2</strong><span>Primary variables</span></div>
+<div class="stat reveal"><strong>Python</strong><span>Analysis tool</span></div>
 </div>
 
 <div class="cards">
-
 <div class="card reveal">
 <h3>Independent variable (X)</h3>
-<p>
-<strong>Sleep duration</strong><br>
-Average sleep duration, converted from minutes
-into hours using <code>TotalSleepTime</code>.
-</p>
+<p><strong>Sleep duration</strong><br>Average sleep duration, converted from minutes into hours using <code>TotalSleepTime</code>.</p>
 </div>
 
 <div class="card reveal">
 <h3>Dependent variable (Y)</h3>
-<p>
-<strong>Academic performance</strong><br>
-Term GPA, represented by the
-<code>term_gpa</code> variable.
-</p>
+<p><strong>Academic performance</strong><br>Term GPA, represented by the <code>term_gpa</code> variable.</p>
 </div>
 
 <div class="card reveal">
 <h3>Statistical methods</h3>
-<p>
-Pearson correlation measures the strength and
-direction of the relationship. Linear regression
-estimates the trend.
-</p>
+<p>Pearson correlation measures the strength and direction of the relationship. Linear regression estimates the trend.</p>
 </div>
-
 </div>
 
 <p class="chart-note">
-Source:
-<a href="https://cmustatistics.github.io/data-repository/psychology/cmu-sleep.html"
-target="_blank" rel="noopener">
-Carnegie Mellon University Statistics Data Repository ↗
-</a>
+Source: <a href="https://cmustatistics.github.io/data-repository/psychology/cmu-sleep.html" target="_blank">Carnegie Mellon University Statistics Data Repository ↗</a>
 </p>
-
 </div>
 </section>
-
-<!-- 03 ANALYSIS -->
 
 <section id="analysis">
 <div class="wrap">
@@ -790,145 +581,68 @@ Carnegie Mellon University Statistics Data Repository ↗
 <div class="eyebrow">03 / Statistical analysis</div>
 <h2>What the numbers reveal</h2>
 </div>
-
-<p>
-The following figures show the relationship between
-sleep duration and term GPA, alongside the distribution
-of sleep duration across the dataset.
-</p>
+<p>Each dot represents one observation. The regression line summarizes the overall linear trend across the dataset.</p>
 </div>
 
-<div class="analysis-grid" style="margin-bottom:22px">
-
+<div class="analysis-grid" style="margin-bottom:18px">
 <div class="finding reveal">
 <div class="big-number">+0.2017</div>
 <h3>Weak positive correlation</h3>
-<p>
-Sleep duration and term GPA move in a slightly
-positive direction, but the association is weak.
-</p>
+<p>Sleep duration and term GPA move in a slightly positive direction, but the association is weak.</p>
 </div>
 
 <div class="finding reveal">
 <div class="big-number">4.07%</div>
 <h3>Variation explained</h3>
-<p>
-Sleep duration alone accounts for approximately
-4.1% of the variation in term GPA in this
-simple linear model.
-</p>
+<p>Sleep duration alone accounts for approximately 4.1% of the variation in term GPA in this simple linear model.</p>
 </div>
-
 </div>
-
-<!-- FIGURE 1: SCATTERPLOT -->
 
 <div class="chart-card reveal">
-
 <div class="chart-top">
 <div>
 <h3>Sleep duration vs. term GPA</h3>
-<p>
-Scatter plot showing the relationship between
-sleep duration and academic performance.
-</p>
+<p>Scatter plot of all 634 observations with a linear regression line</p>
+</div>
+<span class="tag">634 data points</span>
 </div>
 
-<span class="tag">Figure 1</span>
+<div class="chart-wrap">
+<canvas id="scatterChart"></canvas>
 </div>
-
-<a class="figure-link"
-href="./figure1_scatterplot.png"
-target="_blank"
-rel="noopener">
-
-<img
-class="figure-image"
-src="./figure1_scatterplot.png"
-alt="Figure 1. Scatter plot showing sleep duration against term GPA with a regression line."
-loading="lazy"
->
-
-</a>
 
 <p class="chart-note">
-Figure 1. Scatter plot of sleep duration (hours)
-and term GPA across 634 observations.
-The regression line represents the fitted
-least-squares linear model.
+X-axis: average sleep duration (hours). Y-axis: term GPA.
+The line represents the fitted least-squares regression model.
 </p>
-
 </div>
 
-<!-- FIGURE 2: HISTOGRAM -->
-
 <div class="chart-card reveal">
-
 <div class="chart-top">
 <div>
 <h3>Distribution of sleep duration</h3>
-<p>
-Histogram showing how sleep duration is distributed
-across the observations.
-</p>
+<p>Number of observations across sleep-duration ranges</p>
+</div>
+</div>
+<div class="chart-wrap small">
+<canvas id="histChart"></canvas>
+</div>
 </div>
 
-<span class="tag">Figure 2</span>
-</div>
-
-<a class="figure-link"
-href="./figure2_histogram.png"
-target="_blank"
-rel="noopener">
-
-<img
-class="figure-image"
-src="./figure2_histogram.png"
-alt="Figure 2. Histogram showing the distribution of sleep duration."
-loading="lazy"
->
-
-</a>
-
-<p class="chart-note">
-Figure 2. Histogram illustrating the distribution
-of sleep duration among the 634 observations.
-</p>
-
-</div>
+<div id="dataStatus" class="chart-note">Loading the dataset and preparing the charts...</div>
 
 <div class="stats">
-
-<div class="stat reveal">
-<strong>p &lt; 0.001</strong>
-<span>P-value</span>
-</div>
-
-<div class="stat reveal">
-<strong>0.1191</strong>
-<span>Regression slope</span>
-</div>
-
-<div class="stat reveal">
-<strong>3.45</strong>
-<span>Mean term GPA</span>
-</div>
-
-<div class="stat reveal">
-<strong>6.62 h</strong>
-<span>Mean sleep duration</span>
-</div>
-
+<div class="stat reveal"><strong>p &lt; 0.001</strong><span>P-value</span></div>
+<div class="stat reveal"><strong>0.1191</strong><span>Regression slope</span></div>
+<div class="stat reveal"><strong>3.45</strong><span>Mean term GPA</span></div>
+<div class="stat reveal"><strong>6.62 h</strong><span>Mean sleep duration</span></div>
 </div>
 
 </div>
 </section>
 
-<!-- 04 CONCLUSION -->
-
 <section id="conclusion">
 <div class="wrap">
-
 <div class="section-head">
 <div>
 <div class="eyebrow">04 / Conclusion</div>
@@ -937,64 +651,32 @@ of sleep duration among the 634 observations.
 </div>
 
 <div class="conclusion reveal">
-
-<h3>
-Does sleeping longer relate to better academic performance?
-</h3>
-
-<p>
-The findings suggest a statistically significant but
-relatively weak positive association between sleep
-duration and term GPA. Students with longer average
-sleep duration tend to have slightly higher term GPAs
-in this dataset.
-</p>
-
-<p>
-However, sleep duration alone is not a strong predictor
-of academic performance. The model explains only around
-4.1% of the variation in term GPA.
-</p>
-
+<h3>Does sleeping longer relate to better academic performance?</h3>
+<p>The findings suggest a statistically significant but relatively weak positive association between sleep duration and term GPA. Students with longer average sleep duration tend to have slightly higher term GPAs in this dataset.</p>
+<p>However, sleep duration alone is not a strong predictor of academic performance. The model explains only around 4.1% of the variation in term GPA.</p>
 </div>
 
 <div class="cards">
-
 <div class="card reveal">
 <h3>What we can say</h3>
-<p>
-There is a weak positive statistical association
-between average sleep duration and term GPA
-in this sample.
-</p>
+<p>There is a weak positive statistical association between average sleep duration and term GPA in this sample.</p>
 </div>
 
 <div class="card reveal">
 <h3>What we cannot say</h3>
-<p>
-This analysis does not prove that sleeping longer
-directly causes GPA to increase.
-</p>
+<p>This analysis does not prove that sleeping longer directly causes GPA to increase.</p>
 </div>
 
 <div class="card reveal">
 <h3>Limitations</h3>
-<p>
-The simple regression model does not account for
-other influences such as study habits, stress,
-attendance, or learning environment.
-</p>
+<p>The simple regression model does not account for other influences such as study habits, stress, attendance, or learning environment.</p>
 </div>
-
 </div>
 </div>
 </section>
 
-<!-- 05 REFERENCES -->
-
 <section id="references">
 <div class="wrap">
-
 <div class="section-head">
 <div>
 <div class="eyebrow">05 / Sources</div>
@@ -1003,32 +685,15 @@ attendance, or learning environment.
 </div>
 
 <div class="refs">
-
 <div class="ref">
 <strong>Dataset</strong>
-Carnegie Mellon University Statistics Data Repository —
-CMU Sleep dataset (634 observations).
-
-<p>
-<a href="https://cmustatistics.github.io/data-repository/psychology/cmu-sleep.html"
-target="_blank" rel="noopener">
-View original dataset ↗
-</a>
-</p>
+Carnegie Mellon University Statistics Data Repository — CMU Sleep dataset (634 observations).
 </div>
 
 <div class="ref">
 <strong>Analysis notebook</strong>
-Python statistical analysis and visualizations.
-
-<p>
-<a href="https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw?usp=sharing"
-target="_blank" rel="noopener">
-Open the Python analysis in Google Colab ↗
-</a>
-</p>
+<a href="https://colab.research.google.com/drive/1_yqqYyP8NFWQMwOCCocRtm6et11TXRyw?usp=sharing" target="_blank">Open the Python analysis in Google Colab ↗</a>
 </div>
-
 </div>
 </div>
 </section>
@@ -1043,31 +708,225 @@ Open the Python analysis in Google Colab ↗
 </footer>
 
 <script>
-/* Scroll reveal animation */
+const gridColor = 'rgba(164,188,230,.10)';
 
-const revealElements = document.querySelectorAll('.reveal');
+Chart.defaults.color = '#9baac5';
+Chart.defaults.font.family = "'DM Sans', sans-serif";
 
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+function calculateRegression(points) {
+  const n = points.length;
+  const meanX = points.reduce((s,p) => s+p.x,0)/n;
+  const meanY = points.reduce((s,p) => s+p.y,0)/n;
+
+  let numerator = 0;
+  let denominator = 0;
+
+  points.forEach(p => {
+    numerator += (p.x-meanX)*(p.y-meanY);
+    denominator += (p.x-meanX)**2;
+  });
+
+  const slope = numerator/denominator;
+  const intercept = meanY-slope*meanX;
+
+  const minX = Math.min(...points.map(p=>p.x));
+  const maxX = Math.max(...points.map(p=>p.x));
+
+  return [
+    {x:minX,y:slope*minX+intercept},
+    {x:maxX,y:slope*maxX+intercept}
+  ];
+}
+
+async function loadDataset() {
+  const status = document.getElementById('dataStatus');
+
+  try {
+    const response = await fetch('./cmu-sleep.csv');
+
+    if (!response.ok) {
+      throw new Error('CSV file could not be found.');
+    }
+
+    const csvText = await response.text();
+
+    const parsed = Papa.parse(csvText,{
+      header:true,
+      dynamicTyping:true,
+      skipEmptyLines:true
+    });
+
+    const rows = parsed.data;
+
+    const observations = rows
+      .map(row => ({
+        x:Number(row.TotalSleepTime)/60,
+        y:Number(row.term_gpa)
+      }))
+      .filter(p => Number.isFinite(p.x) && Number.isFinite(p.y));
+
+    if (observations.length === 0) {
+      throw new Error('No valid sleep-duration and GPA observations found.');
+    }
+
+    const regression = calculateRegression(observations);
+
+    new Chart(document.getElementById('scatterChart'),{
+      type:'scatter',
+      data:{
+        datasets:[
+          {
+            label:'Observations',
+            data:observations,
+            backgroundColor:'rgba(131,170,255,.48)',
+            borderColor:'rgba(131,170,255,.6)',
+            pointRadius:3,
+            pointHoverRadius:6
+          },
+          {
+            label:'Linear regression',
+            data:regression,
+            type:'line',
+            showLine:true,
+            borderColor:'#69d8e8',
+            borderWidth:3,
+            pointRadius:0,
+            tension:0
+          }
+        ]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        interaction:{mode:'nearest',intersect:false},
+        plugins:{
+          legend:{
+            labels:{
+              usePointStyle:true,
+              boxWidth:8,
+              padding:18
+            }
+          },
+          tooltip:{
+            callbacks:{
+              label:ctx => ctx.datasetIndex===0
+                ? `Sleep: ${ctx.raw.x.toFixed(2)} hours · GPA: ${ctx.raw.y.toFixed(2)}`
+                : 'Regression trend'
+            }
+          }
+        },
+        scales:{
+          x:{
+            title:{
+              display:true,
+              text:'Average sleep duration (hours)',
+              color:'#b7c5df'
+            },
+            grid:{color:gridColor},
+            ticks:{maxTicksLimit:8}
+          },
+          y:{
+            title:{
+              display:true,
+              text:'Term GPA',
+              color:'#b7c5df'
+            },
+            grid:{color:gridColor},
+            suggestedMin:0,
+            suggestedMax:4.2
+          }
+        }
       }
     });
-  }, {
-    threshold:0.12
-  });
 
-  revealElements.forEach(element => {
-    observer.observe(element);
-  });
+    const sleepValues = observations.map(p=>p.x);
+    const min = Math.floor(Math.min(...sleepValues));
+    const max = Math.ceil(Math.max(...sleepValues));
+    const binCount = 10;
+    const binWidth = (max-min)/binCount;
+    const bins = Array(binCount).fill(0);
 
-} else {
-  revealElements.forEach(element => {
-    element.classList.add('visible');
-  });
+    sleepValues.forEach(value=>{
+      let index = Math.floor((value-min)/binWidth);
+      index = Math.min(index,binCount-1);
+      bins[index]++;
+    });
+
+    const labels = bins.map((_,i)=>{
+      const start = min+i*binWidth;
+      return `${start.toFixed(1)}–${(start+binWidth).toFixed(1)}`;
+    });
+
+    new Chart(document.getElementById('histChart'),{
+      type:'bar',
+      data:{
+        labels,
+        datasets:[{
+          label:'Observations',
+          data:bins,
+          backgroundColor:'rgba(131,170,255,.72)',
+          borderColor:'#83aaff',
+          borderWidth:1,
+          borderRadius:7,
+          maxBarThickness:48
+        }]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+          legend:{display:false},
+          tooltip:{
+            callbacks:{
+              label:ctx=>`${ctx.raw} observations`
+            }
+          }
+        },
+        scales:{
+          x:{
+            title:{
+              display:true,
+              text:'Sleep duration (hours)'
+            },
+            grid:{display:false}
+          },
+          y:{
+            beginAtZero:true,
+            title:{
+              display:true,
+              text:'Number of observations'
+            },
+            grid:{color:gridColor},
+            ticks:{precision:0}
+          }
+        }
+      }
+    });
+
+    status.textContent =
+      `Successfully loaded ${observations.length} observations from the dataset.`;
+
+  } catch(error) {
+    status.textContent =
+      `Chart loading error: ${error.message} Please ensure cmu-sleep.csv is uploaded to the repository root.`;
+    console.error(error);
+  }
 }
+
+loadDataset();
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(el=>{
+  observer.observe(el);
+});
 </script>
 
 </body>
