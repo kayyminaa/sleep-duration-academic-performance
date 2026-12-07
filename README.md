@@ -211,3 +211,13 @@ Although longer sleep duration is associated with slightly higher term GPA, the 
 Other factors, such as study habits, stress, health, and time management, may also influence students' academic results.
 
 This project demonstrates how Python and statistical analysis can be used to investigate real-world questions while recognizing the limitations of the data and methods used.
+
+---
+
+## 🌐 Project Website
+
+Explore the interactive website for this research project:
+
+### [Visit My Sleep Duration & Academic Performance Website](https://kayyminaa.github.io/sleep-duration-academic-performance/)
+
+The website provides an overview of the research question, dataset, statistical analysis, visualizations, and final findings.
