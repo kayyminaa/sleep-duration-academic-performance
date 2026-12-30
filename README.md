@@ -196,7 +196,7 @@ The notebook contains the data preparation, statistical calculations, regression
 
 **Project demonstration video:** 
 
-[Add your project_demo.mp4 file or link here.]
+[▶ Watch the Project Demo](research-demonstration.mp4)
 
 The demonstration video should briefly introduce the research question, explain the dataset, show the Python analysis and visualizations, and summarize the findings.
 
